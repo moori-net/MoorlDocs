@@ -1,5 +1,4 @@
-**Wichtiger Hinweis:** Sie benötigen das Foundation Plugin, welches Ihnen kostenlos zur Verfügung steht: [Foundation](https://store.shopware.com/de/search?search=MoorlFoundation)
-
+Du benötigst das kostenlose Plugin [Foundation](https://store.shopware.com/de/search?search=MoorlFoundation).
 
 ## Plugin Demo
 
@@ -10,13 +9,13 @@ Zu diesem Plugin steht eine Storefront-Demo zum Testen bereit. Unter folgenden L
 
 ## Veranstaltungen und Tickets direkt in Shopware
 
-Mit Ticket Vendor verwalten Sie Veranstaltungen und verkaufen Eintrittskarten über Ihren vorhandenen Shopware-Shop. Konzerte, Workshops, Seminare oder Community-Events erhalten eigene Veranstaltungsseiten, passende Ticketkategorien und klar definierte Kontingente. Der Verkauf nutzt den normalen Warenkorb und Checkout; zusätzliche Shopware-Produkte müssen Sie dafür nicht anlegen.
+Mit Ticket Vendor verwaltest du Veranstaltungen und verkaufst Eintrittskarten über deinen vorhandenen Shopware-Shop. Konzerte, Workshops, Seminare oder Community-Events erhalten eigene Veranstaltungsseiten, passende Ticketkategorien und klar definierte Kontingente. Für den Verkauf nutzt du den normalen Warenkorb und Checkout. Zusätzliche Shopware-Produkte brauchst du dafür nicht anzulegen.
 
 Vom Ticketkauf bis zum Einlass bleiben die Abläufe im Shopsystem: Nach bestätigter vollständiger Zahlung werden individuelle Tickets freigegeben, als PDF mit QR-Code versendet und im Kundenkonto zum Download angeboten. Ein Browser-Scanner in der Administration prüft die Codes beim Einlass.
 
 ## Eigene Kategorien, Preise und Kontingente
 
-Bieten Sie Standard-, VIP-, ermäßigte oder andere Ticketkategorien an. Jeder Typ besitzt eigene Preise und Steuern, ein Kontingent sowie Mindest- und Höchstmengen für den Kauf. Verkaufszeiträume und Veranstaltungszeiten lassen sich getrennt pflegen.
+Biete Standard-, VIP-, ermäßigte oder andere Ticketkategorien an. Jeder Typ besitzt eigene Preise und Steuern, ein Kontingent sowie Mindest- und Höchstmengen für den Kauf. Verkaufszeiträume und Veranstaltungszeiten lassen sich getrennt pflegen.
 
 Die abschließende Kontingentprüfung erfolgt zusammen mit der Bestellspeicherung. Auch gleichzeitig eintreffende Bestellungen werden berücksichtigt. Für jede gekaufte Einheit entsteht ein individuelles Ticket mit eigener Nummer aus Shopwares Nummernkreis und eigenem QR-Code.
 
@@ -28,7 +27,7 @@ Gruppeneinlass sowie Getränke-/Essenspakete bieten konfigurierbare Einlösungen
 
 Tickets aus Bestellungen warten zunächst auf die bestätigte Zahlung. Nach dem nativen Status paid erfolgt die Freigabe und der automatische Versand. Zahlungsfristen, Ablauf, Stornierung, vollständige Erstattung und Chargeback fließen in die Ticketgültigkeit ein. Offene Tickets können nach Ablauf der konfigurierten Zahlungsfrist verfallen und ihr Kontingent wieder freigeben.
 
-In der Verwaltung sehen Sie getrennt, ob ein Ticket gültig, bereits eingelöst, abgelaufen oder widerrufen ist und ob sein Versand aussteht, erfolgreich angenommen wurde oder fehlgeschlagen ist. Verspätete Zahlungen auf bereits stornierte Bestellungen benötigen eine manuelle Abstimmung.
+In der Verwaltung siehst du getrennt, ob ein Ticket gültig, bereits eingelöst, abgelaufen oder widerrufen ist und ob sein Versand aussteht, erfolgreich angenommen wurde oder fehlgeschlagen ist. Verspätete Zahlungen auf bereits stornierte Bestellungen benötigen eine manuelle Abstimmung.
 
 ## PDF-Tickets und Kundenbereich
 
@@ -38,7 +37,7 @@ Deutsche und englische Mailvorlagen, Versandstatus, Wiederholungsversuche und ei
 
 ## Einladungen und interne Gästeliste
 
-Erstellen Sie Tickets auch direkt in der Veranstaltung – ohne Bestellung und ohne Kundenkonto. Ein kostenloser, öffentlich ausgeblendeter Tickettyp mit eigenem Kontingent eignet sich für Einladungen und Gästelistentickets. Diese verwenden dieselben PDFs, Codes und Einlassprüfungen wie verkaufte Tickets.
+Erstelle Tickets auch direkt in der Veranstaltung – ohne Bestellung und ohne Kundenkonto. Ein kostenloser, öffentlich ausgeblendeter Tickettyp mit eigenem Kontingent eignet sich für Einladungen und Gästelistentickets. Diese verwenden dieselben PDFs, Codes und Einlassprüfungen wie verkaufte Tickets.
 
 Ein privates Anmeldeformular erfasst Namen, E-Mail, optionale Telefonnummer und Ehrenämter. Bestätigungslinks, CSV-Import und die manuelle Ticketausstellung unterstützen die Verwaltung. Anmeldungen reservieren noch keine Plätze; erst das ausgestellte Ticket belegt das Kontingent.
 
@@ -50,9 +49,9 @@ Die mitgelieferte Rolle **Ticket Vendor – Scanner** erlaubt Veranstaltungsabfr
 
 ## Artists, Booking und Veranstaltungsprogramm
 
-Pflegen Sie Artist-Profile mit Bildern, Genres, Kollektiven, Labels und Social Links. Das Booking-Roster in den Erlebniswelten zeigt ausgewählte Artists und führt Anfragen zur konfigurierten Kontaktkategorie, einer E-Mail-Adresse oder einer externen Booking-URL. Gagen und Bookingnotizen bleiben intern.
+Pflege Artist-Profile mit Bildern, Genres, Kollektiven, Labels und Social Links. Das Booking-Roster in den Erlebniswelten zeigt ausgewählte Artists und führt Anfragen zur konfigurierten Kontaktkategorie, einer E-Mail-Adresse oder einer externen Booking-URL. Gagen und Bookingnotizen bleiben intern.
 
-Ordnen Sie Artists den Stages und Sets zu, mit optionalen Start-/Endzeiten auch über Mitternacht. Line-up und Timetables je Stage lassen sich unabhängig veröffentlichen.
+Ordne Artists den Stages und Sets zu, mit optionalen Start-/Endzeiten auch über Mitternacht. Line-up und Timetables je Stage lassen sich unabhängig veröffentlichen.
 
 ## Verwaltung, Erlebniswelten und SEO
 

@@ -182,4 +182,4 @@ Offline-Ticketdatenbank, spätere Konfliktsynchronisierung, Einlass ohne Serverb
 - Passwörter, Bearer-Tokens und Ticketcodes erscheinen nicht in Protokollen oder Analytics.
 - Allgemeine Ticketänderung, Versand, Widerruf sowie Kunden-/Bestellabfrage bleiben mit der Scanner-Rolle serverseitig gesperrt.
 
-Bis zur Entwicklung dieser App verwenden Sie den vorhandenen [Browser-Scanner](index.md#einlass-mit-dem-browser-scanner).
+Verwende bis zur Entwicklung dieser App den vorhandenen [Browser-Scanner](index.md#einlass-mit-dem-browser-scanner).

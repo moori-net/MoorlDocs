@@ -41,7 +41,7 @@ Tickettypen verwenden ihre UUID und den übersetzten Namen; `technicalName`/`tec
 
 ## Personalisierung am Tickettyp
 
-`personalizationEnabled` steuert unter **Allgemein → Personalisierung möglich**, ob Kunden den Namen auf zugehörigen ausstehenden oder gültigen Tickets ändern dürfen. Preis und Gästelistenzuordnung haben darauf keinen Einfluss. Die Handynummer bleibt bearbeitbar. Standardmäßig ist die Freigabe aktiv; deaktivieren Sie sie für Tickettypen mit festen Teilnehmernamen, beispielsweise die Gästeliste.
+`personalizationEnabled` steuert unter **Allgemein → Personalisierung möglich**, ob Kunden den Namen auf zugehörigen ausstehenden oder gültigen Tickets ändern dürfen. Preis und Gästelistenzuordnung haben darauf keinen Einfluss. Die Handynummer bleibt bearbeitbar. Standardmäßig ist die Freigabe aktiv. Deaktiviere sie für Tickettypen mit festen Teilnehmernamen, beispielsweise die Gästeliste.
 
 Neue Installationen erhalten `moorl_tv_ticket_type.personalization_enabled` über das Initialschema. Bei bestehenden Tabellen vor Verwendung des aktualisierten Plugins prüfen und nur bei fehlender Spalte ergänzen:
 

@@ -1,5 +1,5 @@
 ---
-description: "Veranstaltungen und Tickets direkt in Shopware verwalten: mit Kontingenten, PDF-/QR-Tickets, Zahlungsfreigabe, Artist-Booking, Line-up, Gästelisten und Online-Check-in."
+description: "Verwalte Veranstaltungen und Tickets direkt in Shopware mit Kontingenten, PDF-/QR-Tickets, Zahlungsfreigabe, Artist-Booking, Line-up, Gästelisten und Online-Check-in."
 tags:
   - Tickets
   - Veranstaltungen
@@ -10,7 +10,7 @@ tags:
 
 # Veranstaltungen und Eintrittskarten
 
-Veranstaltungen und Tickets direkt in Shopware verwalten: mit Kontingenten, PDF-/QR-Tickets, Zahlungsfreigabe, Artist-Booking, Line-up, Gästelisten und Online-Check-in.
+Verwalte Veranstaltungen und Tickets direkt in Shopware mit Kontingenten, PDF-/QR-Tickets, Zahlungsfreigabe, Artist-Booking, Line-up, Gästelisten und Online-Check-in.
 
 ![Vorschau](images/storefront-event.png)
 
@@ -30,23 +30,21 @@ Dieses Plugin kann im offiziellen **Shopware Community Store** erworben werden.
 - [Shopware Community Store](https://store.shopware.com/de/search?search=MoorlTicketVendor)
 
 
-**Wichtiger Hinweis:** Sie benötigen das Foundation Plugin, welches Ihnen kostenlos zur Verfügung steht: [moori Foundation](../MoorlFoundation/index.md)
-
+Du benötigst das kostenlose Plugin [moori Foundation](../MoorlFoundation/index.md).
 
 ## Quickstart
 
 Für dieses Plugin steht ein **Demo-Paket** zum Testen bereit.
 
-Gehen Sie zu `Einstellungen` → [`Demo Assistent`](../MoorlFoundation/demo-assistant.md) und wählen Sie dort `MoorlTicketVendor` aus.
+Gehe zu `Einstellungen` → [`Demo Assistent`](../MoorlFoundation/demo-assistant.md) und wähle dort `MoorlTicketVendor` aus.
 
-**Hinweis:** In einigen Fällen werden neue Kategorien und Seiten zu Ihrem Shop hinzugefügt. Bitte beachten Sie, dass die Demo-Daten ausschließlich zu Testzwecken dienen. Die darin enthaltenen Bilder können urheberrechtlich geschützt sein und dürfen nicht der Öffentlichkeit zugänglich gemacht werden.
-
+**Hinweis:** In einigen Fällen werden neue Kategorien und Seiten zu deinem Shop hinzugefügt. Die Demo-Daten dienen ausschließlich zu Testzwecken. Die darin enthaltenen Bilder können urheberrechtlich geschützt sein und dürfen nicht der Öffentlichkeit zugänglich gemacht werden.
 
 ---
 
 ## Voraussetzungen und erster Ablauf
 
-Ticket Vendor setzt Shopware 6.7 mit Storefront und MoorlFoundation ab 1.7.109 (Versionsreihe 1.7) voraus. Foundation stellt unter anderem Formulare, Listen, CMS-Helfer und Datenpakete bereit. Installieren und aktivieren Sie Foundation zuerst. Für Zahlungsfristen und automatischen Versand müssen Shopwares geplante Aufgaben und Nachrichtenverarbeitung laufen.
+Ticket Vendor setzt Shopware 6.7 mit Storefront und MoorlFoundation ab 1.7.109 (Versionsreihe 1.7) voraus. Foundation stellt unter anderem Formulare, Listen, CMS-Helfer und Datenpakete bereit. Installiere und aktiviere Foundation zuerst. Für Zahlungsfristen und automatischen Versand müssen Shopwares geplante Aufgaben und Nachrichtenverarbeitung laufen.
 
 Ein erster vollständiger Durchlauf sieht so aus:
 
@@ -75,9 +73,9 @@ Die Veranstaltungsliste zeigt die angelegten Veranstaltungen. Die Detailansicht 
 | Medien und SEO | Bilder, Teaser, Metadaten und weitere Foundation-Inhalte für die öffentliche Darstellung. |
 | Erlebniswelt | Optional eine CMS-Seite für die Veranstaltungsdetailseite zuordnen. |
 
-Eine öffentliche Veranstaltung benötigt ein passendes Anzeigezeitfenster. Ist ein Endzeitpunkt vorhanden, endet der öffentliche Verkauf mit diesem; ohne Endzeitpunkt bereits mit dem Beginn. Für einen früheren Vorverkaufsschluss setzen Sie zusätzlich „Anzeigen bis“.
+Eine öffentliche Veranstaltung benötigt ein passendes Anzeigezeitfenster. Ist ein Endzeitpunkt vorhanden, endet der öffentliche Verkauf mit diesem; ohne Endzeitpunkt bereits mit dem Beginn. Setze für einen früheren Vorverkaufsschluss zusätzlich „Anzeigen bis“.
 
-Die Veranstaltung besitzt keinen technischen Namen. Ihre Identität ergibt sich aus der ID; der übersetzte Name dient der Darstellung. Vorhandene Tickets jedes Status verhindern die Eventlöschung; nach ihrer ausdrücklichen Löschung werden verbleibende Event-Protokolle mit dem Event entfernt. Deaktivieren Sie die Veranstaltung oder begrenzen Sie den Verkaufszeitraum, um den Verkauf zu beenden.
+Die Veranstaltung besitzt keinen technischen Namen. Ihre Identität ergibt sich aus der ID; der übersetzte Name dient der Darstellung. Vorhandene Tickets jedes Status verhindern die Eventlöschung; nach ihrer ausdrücklichen Löschung werden verbleibende Event-Protokolle mit dem Event entfernt. Deaktiviere die Veranstaltung oder begrenze den Verkaufszeitraum, um den Verkauf zu beenden.
 
 ![Veranstaltungsdetails: Titel, Teaser und Beschreibung.](images/admin-event.png)
 
@@ -120,11 +118,11 @@ Jedes ausgestellte Ticket speichert Bereich, Limit und Personenplätze aus seine
 
 Die in der Plugin-Konfiguration unter `category` gewählte Shopware-Kategorie verwendet eine Erlebniswelt mit dem Element `moorl-tv-ticket-sale-listing`. Sie zeigt verfügbare Veranstaltungen mit Seitennavigation und ist das Ziel des Zurück-Links auf Veranstaltungsdetails. Die Detailseite `/moorl-tv/tickets/{saleId}` verwendet die am Event hinterlegte CMS-Seite, ersatzweise die konfigurierte Standardseite `cmsPageId`. Ohne CMS-Auswahl wird die einfache Detaildarstellung verwendet; ohne ausgewählte Kategorie entfällt der Zurück-Link. Der Ticketkauf verwendet den normalen Shopware-Warenkorb und Checkout. Tickets sind digitale Warenkorbpositionen; sie benötigen keinen physischen Versand.
 
-Über das Foundation-CMS-Element **Veranstaltungen** (`moorl-tv-ticket-sale-listing`) können Sie eine Veranstaltungsliste in Erlebniswelten einbinden. Die Veranstaltungsdetailseite kann zusätzlich ihre zugewiesene CMS-Seite laden.
+Über das Foundation-CMS-Element **Veranstaltungen** (`moorl-tv-ticket-sale-listing`) kannst du eine Veranstaltungsliste in Erlebniswelten einbinden. Die Veranstaltungsdetailseite kann zusätzlich ihre zugewiesene CMS-Seite laden.
 
 Die mitgelieferte SEO-Vorlage erzeugt URLs nach dem Muster `tickets/<Veranstaltungsname>/<ID>`. Nach Änderungen müssen die SEO-Indizes aktuell sein. Ein vorhandenes, angepasstes SEO-Template wird bei erneutem Datenimport erhalten.
 
-Mit **Veranstaltungen mit Archiv (statisch)** (`moorl-tv-ticket-sale-static-listing`) fügen Sie eine feste Übersicht aller aktiven Events hinzu. Laufende und kommende Veranstaltungen stehen mit dem nächsten Termin zuerst oben; vergangene folgen absteigend und ausgegraut. Verkaufszeiträume begrenzen diese Übersicht nicht. Verfügbare Events verlinken immer auf ihre interne Veranstaltungsdetailseite. Dort wird eine hinterlegte **Alternative Veranstaltungs-URL** als Aktionsbutton angezeigt. Erlaubt sind HTTP(S)-Adressen und interne Pfade; externe Adressen öffnen in einem neuen Tab. Ohne gültige alternative URL führt der Button zur Ticketauswahl. Vergangene Events und kommende Events außerhalb ihres Verkaufszeitraums erhalten im Listing keinen Link, auch mit alternativer URL. Die optionale Spalte `moorl_tv_ticket_sale.alternative_url` (`VARCHAR(2048)`, nullable) bei bestehenden Tabellen gezielt per SQL ergänzen und anschließend Administration und Theme neu bauen.
+Mit **Veranstaltungen mit Archiv (statisch)** (`moorl-tv-ticket-sale-static-listing`) fügst du eine feste Übersicht aller aktiven Events hinzu. Laufende und kommende Veranstaltungen stehen mit dem nächsten Termin zuerst oben; vergangene folgen absteigend und ausgegraut. Verkaufszeiträume begrenzen diese Übersicht nicht. Verfügbare Events verlinken immer auf ihre interne Veranstaltungsdetailseite. Dort wird eine hinterlegte **Alternative Veranstaltungs-URL** als Aktionsbutton angezeigt. Erlaubt sind HTTP(S)-Adressen und interne Pfade; externe Adressen öffnen in einem neuen Tab. Ohne gültige alternative URL führt der Button zur Ticketauswahl. Vergangene Events und kommende Events außerhalb ihres Verkaufszeitraums erhalten im Listing keinen Link, auch mit alternativer URL. Die optionale Spalte `moorl_tv_ticket_sale.alternative_url` (`VARCHAR(2048)`, nullable) bei bestehenden Tabellen gezielt per SQL ergänzen und anschließend Administration und Theme neu bauen.
 
 ![Die statische CMS-Liste zeigt kommende Veranstaltungen mit Bildern und Ticketlinks.](images/storefront-events.png)
 
@@ -134,11 +132,11 @@ Mit **Veranstaltungen mit Archiv (statisch)** (`moorl-tv-ticket-sale-static-list
 
 Für jede gekaufte Einheit entsteht ein eigenes Ticket. Eine Bestellposition mit Menge drei erzeugt also drei Ticketnummern und drei QR-Codes. Mehrere Kategorien einer Veranstaltung und Tickets verschiedener Veranstaltungen können in einer Bestellung vorkommen.
 
-Bestelltickets starten mit **Zahlung ausstehend**. Standardmäßig beträgt die Zahlungsfrist 30 Minuten; sie ist in der Erweiterungskonfiguration über **Zahlungsfrist in Minuten** einstellbar. Der vollständige native Zahlungsstatus `paid` schaltet Tickets frei. Eine offene, autorisierte oder nur teilweise bezahlte Transaktion genügt nicht. Auch ein Checkout mit Preis 0 benötigt den entsprechenden nativen Zahlungsabschluss; verwenden Sie für sofort gültige Einladungen die manuelle Anlage.
+Bestelltickets starten mit **Zahlung ausstehend**. Standardmäßig beträgt die Zahlungsfrist 30 Minuten; sie ist in der Erweiterungskonfiguration über **Zahlungsfrist in Minuten** einstellbar. Der vollständige native Zahlungsstatus `paid` schaltet Tickets frei. Eine offene, autorisierte oder nur teilweise bezahlte Transaktion genügt nicht. Auch ein Checkout mit Preis 0 benötigt den entsprechenden nativen Zahlungsabschluss. Verwende für sofort gültige Einladungen die manuelle Anlage.
 
-Der Ablaufjob prüft die tatsächliche Zahlung erneut. Offene, überfällige Bestellungen werden über die nativen Statusübergänge storniert; die zugehörigen Tickets laufen ab und geben ihr Kontingent frei. Das kann die gesamte Bestellung einschließlich weiterer Positionen betreffen. Berücksichtigen Sie dies bei Mischwarenkörben und Zahlungsmethoden mit längerer Zahlungsdauer.
+Der Ablaufjob prüft die tatsächliche Zahlung erneut. Offene, überfällige Bestellungen werden über die nativen Statusübergänge storniert; die zugehörigen Tickets laufen ab und geben ihr Kontingent frei. Das kann die gesamte Bestellung einschließlich weiterer Positionen betreffen. Berücksichtige das bei Mischwarenkörben und Zahlungsmethoden mit längerer Zahlungsdauer.
 
-Bestellstornierung, vollständige Erstattung und Chargeback widerrufen noch belegende Tickets. Bereits stornierte Bestellungen werden durch eine spätere Zahlung nicht automatisch wieder freigegeben. Prüfen Sie solche Fälle im Zahlungsanbieter und in Shopware manuell. Das Plugin veranlasst keine eigene Rückerstattung beim Zahlungsanbieter.
+Bestellstornierung, vollständige Erstattung und Chargeback widerrufen noch belegende Tickets. Bereits stornierte Bestellungen werden durch eine spätere Zahlung nicht automatisch wieder freigegeben. Prüfe solche Fälle im Zahlungsanbieter und in Shopware manuell. Das Plugin veranlasst keine eigene Rückerstattung beim Zahlungsanbieter.
 
 ![Ein Standardticket im Shopware-Warenkorb mit Veranstaltung, Menge und Preis.](images/storefront-cart.png)
 
@@ -146,7 +144,7 @@ Bestellstornierung, vollständige Erstattung und Chargeback widerrufen noch bele
 
 Ticketstatus und Versandstatus werden übersetzt angezeigt. Den Ticketstatus können berechtigte Administratoren im Ticketformular korrigieren. Wird ein vollständig eingelöstes Ticket wieder auf **Gültig** gesetzt, steht genau eine Einlösung erneut zur Verfügung; frühere Einlösungen und Scanprotokolle bleiben erhalten. Zahlungs-, Ablauf- und Check-in-Automatismen gelten weiterhin. Im Kontextmenü von Tickets und Gästelisten-Anmeldungen mit ausgestelltem Ticket kopiert **Ticket-Bearbeitungslink kopieren** den öffentlichen Bearbeitungslink, beispielsweise zum Teilen per WhatsApp.
 
-Generierte Tickets finden Sie in der Veranstaltung sowie in den Ticket-Tabs der Bestell- und Kundendetails. Die Ticketansicht zeigt unter anderem Nummer, Veranstaltung, Typ, Empfänger, Bestellbezug, Gültigkeits- und Versandstatus.
+Generierte Tickets findest du in der Veranstaltung sowie in den Ticket-Tabs der Bestell- und Kundendetails. Die Ticketansicht zeigt unter anderem Nummer, Veranstaltung, Typ, Empfänger, Bestellbezug, Gültigkeits- und Versandstatus.
 
 | Ticketstatus | Bedeutung |
 | --- | --- |
@@ -164,9 +162,9 @@ Handynummern in Tickets und Gästelisten werden beim Speichern von Leerzeichen, 
 
 ## Manuelle Tickets und Gästeliste
 
-Im Reiter **Gästeliste** der Veranstaltung stehen die Anmeldungen aller zugehörigen Tickettypen. Das Anmeldedatum ist die erste Spalte; neue Anmeldungen stehen oben. Ticketstatus und Versandstatus sind in dieser Liste ausgeblendet. Bemerkungen, Ehrenamtliche Unterstützung und das verknüpfte Ticket finden Sie im allgemeinen Reiter des Anmeldungsformulars.
+Im Reiter **Gästeliste** der Veranstaltung stehen die Anmeldungen aller zugehörigen Tickettypen. Das Anmeldedatum ist die erste Spalte; neue Anmeldungen stehen oben. Ticketstatus und Versandstatus sind in dieser Liste ausgeblendet. Bemerkungen, Ehrenamtliche Unterstützung und das verknüpfte Ticket findest du im allgemeinen Reiter des Anmeldungsformulars.
 
-Sie können innerhalb einer Veranstaltung direkt ein neues Kundenticket anlegen. Der Veranstaltungsbezug wird vorbelegt, und die Typauswahl enthält nur deren Tickettypen. Bestellung und Kundenkonto sind optional. Manuelle Tickets starten mit Status **Gültig**; sie warten nicht auf eine Zahlung.
+Du kannst innerhalb einer Veranstaltung direkt ein neues Kundenticket anlegen. Der Veranstaltungsbezug wird vorbelegt, und die Typauswahl enthält nur deren Tickettypen. Bestellung und Kundenkonto sind optional. Manuelle Tickets starten mit Status **Gültig**; sie warten nicht auf eine Zahlung.
 
 Für eine interne Gästeliste:
 
@@ -180,7 +178,7 @@ Ein Ticket ohne Kundenkonto und ohne Bestellposition ist zulässig. Ohne erreich
 
 Zusätzlich bietet der Gästelisten-Tab eines kostenlosen Tickettyps ein privates Anmeldeformular mit Name, E-Mail, optionaler Telefonnummer und Ehrenämtern. Anmeldungen lassen sich bestätigen und anschließend einzeln in Tickets umwandeln. Eine Anmeldung reserviert noch keinen Platz. Ausgestellte Tickets lassen sich im Scanner auch über den Namen finden; Anmeldungen ohne Ticket erscheinen dort nicht. Ein Begleitpersonenzähler ist nicht vorgesehen.
 
-Die Checkbox **Allgemein → Personalisierung möglich** am Tickettyp steuert Namensänderungen im Kundenkonto und über den öffentlichen Bearbeitungslink. Sie ist standardmäßig aktiviert. Deaktivieren Sie sie für feste Teilnehmernamen, beispielsweise bei der Gästeliste. Preis und Gästelistenzuordnung haben keinen Einfluss auf die Freigabe. Die Handynummer bleibt bei ausstehenden und gültigen Tickets änderbar. Berechtigte Administratoren können Namen weiterhin nach den bestehenden Statusregeln korrigieren. Bestehende Installationen benötigen den [Schemaabgleich](schema.md#personalisierung-am-tickettyp).
+Die Checkbox **Allgemein → Personalisierung möglich** am Tickettyp steuert Namensänderungen im Kundenkonto und über den öffentlichen Bearbeitungslink. Sie ist standardmäßig aktiviert. Deaktiviere sie für feste Teilnehmernamen, beispielsweise bei der Gästeliste. Preis und Gästelistenzuordnung haben keinen Einfluss auf die Freigabe. Die Handynummer bleibt bei ausstehenden und gültigen Tickets änderbar. Berechtigte Administratoren können Namen weiterhin nach den bestehenden Statusregeln korrigieren. Bestehende Installationen benötigen den [Schemaabgleich](schema.md#personalisierung-am-tickettyp).
 
 ## PDF und E-Mail-Versand
 
@@ -245,11 +243,11 @@ Der Einlass verlangt eine aktive Veranstaltung, deren vorhandenes Enddatum nicht
 
 ## Benutzer und Scanner-Rolle
 
-Das Foundation-Datenpaket **scanner-role** legt **Ticket Vendor – Scanner** an. Weisen Sie es unter **Einstellungen → System → Benutzer & Berechtigungen** einem separaten Benutzer zu und lassen Sie dessen Administrator-Schalter ausgeschaltet.
+Das Foundation-Datenpaket **scanner-role** legt **Ticket Vendor – Scanner** an. Weise die Rolle unter **Einstellungen → System → Benutzer & Berechtigungen** einem separaten Benutzer zu und lasse dessen Administrator-Schalter ausgeschaltet.
 
 Die Rolle enthält ausschließlich `moorl_tv_ticket_sale:read` und `moorl_tv_ticket:scan`. Damit kann sie Veranstaltungen lesen, Tickets innerhalb einer Veranstaltung suchen und den definierten Check-in ausführen. Sie erhält keine allgemeine Ticketlese-/Schreibberechtigung, keinen PDF-, Versand- oder Widerrufszugriff und keinen Zugriff auf Kunden oder Bestellungen. Shopwares standardmäßige Login-Berechtigungen gelten zusätzlich.
 
-Berechtigungen mehrerer Rollen addieren sich. Prüfen Sie daher auch weitere Rollen und verwenden Sie für Einlasspersonal keinen Administratorzugang. Die Rolle ist nicht auf einzelne Veranstaltungen beschränkt; sie kann für alle Veranstaltungen des Shops eingesetzt werden. Individuell geänderte Rollennamen, Rechte und Zuweisungen bleiben bei erneutem Import erhalten.
+Berechtigungen mehrerer Rollen addieren sich. Prüfe daher auch weitere Rollen und verwende für Einlasspersonal keinen Administratorzugang. Die Rolle ist nicht auf einzelne Veranstaltungen beschränkt; sie kann für alle Veranstaltungen des Shops eingesetzt werden. Individuell geänderte Rollennamen, Rechte und Zuweisungen bleiben bei erneutem Import erhalten.
 
 In den zusätzlichen Berechtigungen steht **Ticket Vendor → Tickets scannen und Veranstaltungen lesen** zur Verfügung. Bestehende Einlassrollen, die bislang nur `moorl_tv_ticket:update` und `moorl_tv_ticket_checkin:create` besitzen, benötigen das neue Scan-Recht oder die neue Rolle. Allgemeine Ticketänderungsrechte sind dafür nicht mehr nötig. Nach Rollenänderungen neu anmelden.
 
@@ -272,7 +270,7 @@ Die regulären Foundation-Datenpakete installieren Medienordner, Import-/Exportp
 
 Das optionale Demopaket **standard** enthält drei Veranstaltungen, zehn Tickettypen, zwölf Kundentickets und drei Check-in-Beispiele. „Live im Stadtpark“ umfasst Standard, VIP und die interne Gästeliste mit 20 Plätzen und drei gültigen Beispieltickets. Ein zukünftiger Fotografie-Workshop und ein vergangenes Forum zeigen weitere Statusfälle.
 
-Die Daten brauchen keine Bestellung. Ein konfigurierter Foundation-Demokunde wird optional verknüpft. Nummern, Tokens und Versand-/Check-in-Status sind feste Beispieldaten; sie eignen sich nicht für produktiven Einlass. Der Import versendet selbst keine Mails. Laufende Worker können später noch nicht versendete gültige Demotickets aufgreifen; verwenden Sie deshalb eine Testumgebung mit Test-Mailtransport.
+Die Daten brauchen keine Bestellung. Ein konfigurierter Foundation-Demokunde wird optional verknüpft. Nummern, Tokens und Versand-/Check-in-Status sind feste Beispieldaten; sie eignen sich nicht für produktiven Einlass. Der Import versendet selbst keine Mails. Laufende Worker können später noch nicht versendete gültige Demotickets aufgreifen. Verwende deshalb eine Testumgebung mit Test-Mailtransport.
 
 ![Die Demo-Einstiegsseite verbindet Eventtexte mit dem gemeinsamen Seitenheader.](images/storefront-home.png)
 
@@ -280,13 +278,13 @@ Die Daten brauchen keine Bestellung. Ein konfigurierter Foundation-Demokunde wir
 
 ## Häufige Fragen
 
-**Warum ist die Veranstaltung im Shop nicht sichtbar?** Prüfen Sie Aktiv-Schalter, Anzeigezeitraum und Veranstaltungsende. Ohne Ende gilt der Beginn als öffentliche Verkaufsgrenze.
+**Warum ist die Veranstaltung im Shop nicht sichtbar?** Prüfe Aktiv-Schalter, Anzeigezeitraum und Veranstaltungsende. Ohne Ende gilt der Beginn als öffentliche Verkaufsgrenze.
 
 **Warum fehlt ein Tickettyp?** Er muss zur Veranstaltung gehören, aktiv sein und im eigenen Verkaufszeitraum liegen. Ein interner Gästelistentyp bleibt bewusst inaktiv.
 
 **Warum ist ein Ticket trotz Bestellung nicht gültig?** Maßgeblich ist der bestätigte Zahlungsstatus, nicht allein die Bestellanlage oder eine Zahlungsankündigung.
 
-**Warum kommt keine E-Mail?** Prüfen Sie Empfänger, Versandstatus, Mailvorlage, SMTP-Konfiguration sowie Messenger und geplante Aufgaben. Ein PDF-Download kann unabhängig vom Mailversand funktionieren.
+**Warum kommt keine E-Mail?** Prüfe Empfänger, Versandstatus, Mailvorlage, SMTP-Konfiguration sowie Messenger und geplante Aufgaben. Ein PDF-Download kann unabhängig vom Mailversand funktionieren.
 
 **Können Gastbesteller Tickets erhalten?** Ja, der Versand kann die Bestell-E-Mail verwenden. Die Mail enthält außerdem einen persönlichen Link je Ticket, über den auch Gastbesteller dieses Ticket ohne Login bearbeiten und bei gültigem Status als PDF herunterladen können. Den Link vertraulich behandeln.
 
