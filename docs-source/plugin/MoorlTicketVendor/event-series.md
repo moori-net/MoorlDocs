@@ -6,15 +6,15 @@ Eine Serie bündelt gemeinsame Inhalte mehrerer Veranstaltungen. Die Zuordnung i
 
 Unter **Kataloge → Veranstaltungsserien** eine Hauptveranstaltung anlegen und Texte, Medien, Veröffentlichung, SEO und CMS-Layout pflegen. Der Tab **Termine** zeigt die Veranstaltungen im normalen Entity-Grid. Über **Vorhandene Veranstaltung zuordnen** in der oberen Aktionsleiste wird eine Veranstaltung im Modal ausgewählt und ausdrücklich zugeordnet. **Termine generieren** öffnet dort den Generator als eigenes Modal. Eine neue einzelne Veranstaltung zunächst speichern und danach zuordnen.
 
-In der Storefront verwenden zugeordnete Veranstaltungen Namen, Beschreibung, Teaser, Suchbegriffe, Titelbild, Banner und Meta-Inhalte ihrer Serie. In der Storefront werden lokale Inhalte während der Zuordnung nicht angezeigt oder für die Inhaltssuche verwendet. Eigene Überschreibungen gibt es dort nicht. Im Admin bleiben die eigenen Texte, Bilder und Metadaten des Events sichtbar und bearbeitbar; Listen und Auswahlfelder verwenden die eigenen Inhalte. Es gibt keine Vererbungsanzeige oder separate Serienvorschau. Die Zuordnung wird ausschließlich über das optionale Feld **Veranstaltungsserie** geändert oder geleert. Datum, Zeitzone, Ort, Preise, Tickettypen, Kontingente, Programm und Gästeliste bleiben am Termin. Ortsbeschreibung, Tickettyptexte und Gästelistenregeln werden nicht vererbt.
+Zugeordnete Veranstaltungen zeigen ihren eigenen Namen und Flyer. Fehlt einer dieser Werte, verwendet die Storefront den entsprechenden Wert der Serie. Die Suche findet Termine über den Veranstaltungsnamen und den Seriennamen. Beschreibung, Teaser, Suchbegriffe, Banner und Meta-Inhalte kommen aus der Serie. Die SEO-URLs der Termine verwenden die gespeicherten Veranstaltungsdaten. Im Admin lassen sich die eigenen Texte, Bilder und Metadaten der Veranstaltung bearbeiten. Listen und Auswahlfelder zeigen die eigenen Werte. Das optionale Feld **Veranstaltungsserie** steuert die Zuordnung. Datum, Zeitzone, Ort, Ortsbeschreibung, Preise, Tickettypen, Tickettyptexte, Kontingente, Programm und Gästelistenregeln werden am Termin gepflegt.
 
-Beim Abtrennen werden die aktuellen gemeinsamen Serieninhalte in die Veranstaltung übernommen, einschließlich Übersetzungen und Medienreferenzen. Danach ist sie ein unabhängig bearbeitbares Einzelevent. Ein Wechsel der Serie ist eine ausdrückliche Zuordnungsaktion. Eine Serie mit zugeordneten Veranstaltungen lässt sich nicht löschen.
+Beim Abtrennen übernimmt die Veranstaltung die aktuell angezeigten Serieninhalte einschließlich Übersetzungen und Medienreferenzen und behält ihren eigenen Namen und Flyer. Danach ist sie ein unabhängig bearbeitbares Einzelevent. Ein Wechsel der Serie ist eine ausdrückliche Zuordnungsaktion. Eine Serie mit zugeordneten Veranstaltungen lässt sich nicht löschen.
 
 ## Veröffentlichung
 
 Ein Termin wird nur öffentlich angezeigt und verkauft, wenn seine eigenen Freigaben und die Freigaben der Serie erfüllt sind. Das Deaktivieren der Serie verändert die gespeicherten Aktiv-Schalter der Termine nicht. Nach der Reaktivierung gelten die individuellen Freigaben erneut. Bestehende Tickets bleiben abrufbar und gemäß den bisherigen Regeln einlösbar.
 
-Die Option **Gelistet** betrifft die Auffindbarkeit der Serie im Listing, nicht die Aktivierung ihrer Termine. Ein aktiver direkter Serienaufruf ohne kommende Termine zeigt eine leere Terminübersicht. Dynamische Serienlistings zeigen Serien mit verfügbaren Terminen; das statische Element erlaubt zusätzlich eine Übersicht ohne kommende Termine.
+Die Option **Gelistet** steuert die Auffindbarkeit in dynamischen Serienlisten und der Suche. Die statische Übersicht zeigt alle veröffentlichten Serien, auch wenn sie gerade keine kommenden Termine haben. Ein direkter Aufruf einer solchen Serie zeigt eine leere Terminübersicht. Zum Ausblenden aus der statischen Übersicht die Serie deaktivieren.
 
 ## Termine generieren
 
@@ -34,7 +34,9 @@ Tickets, Bestellungen, Kunden, Einlösungen, Anmeldungen, Verkaufszähler, Bühn
 
 Serien besitzen eine eigene Detailroute `/moorl-tv/series/{seriesId}` und eigene SEO-URLs. Ein eigenes Serienlayout kann am Datensatz ausgewählt werden; ansonsten greift die Plugin-Konfiguration **Standard-CMS-Seite für Seriendetails** und danach das mitgelieferte Layout. Die Layouts der einzelnen Veranstaltungen bleiben separat.
 
-Die Erlebniswelten bieten **Seriendetail**, **Serienlisting**, **statisches Serienlisting** und **Serientermine**. Das Terminelement verwendet die aktuelle Serie oder eine ausdrücklich ausgewählte Serie. Ohne Serienkontext zeigt es keine fremden Termine. Die Suche und Suchvorschläge haben eigene Schalter und Limits in der Plugin-Konfiguration; Foundations erweiterte Suche muss aktiv sein.
+Die Erlebniswelten bieten **Seriendetail**, **Serienlisting** und **statisches Serienlisting**. Für Termine auf einer Seriendetailseite wird das statische Veranstaltungslisting verwendet. Es erkennt die aktuelle Serie aus dem CMS-Kontext und zeigt ihre verfügbaren Termine auf einer Seite. In bereits gespeicherten Serienlayouts ist das frühere Terminelement durch das statische Veranstaltungslisting zu ersetzen. Die Suche und Suchvorschläge haben eigene Schalter und Limits in der Plugin-Konfiguration; Foundations erweiterte Suche muss aktiv sein.
+
+Die mitgelieferte Erlebniswelt **Ticket Vendor - Event series** enthält ein statisches Serienlisting ohne Konfiguration. Sie zeigt alle veröffentlichten Serien alphabetisch auf einer Seite. Bereits importierte Standardvorlagen können über das vorhandene Foundation-Datenpaket `cms-page` aktualisiert werden.
 
 Redaktionelle Benutzer benötigen zusätzlich die passenden Serienrechte. Der Scanner benötigt weiterhin nur seine bisherigen Scan-/Eventleserechte und sucht Veranstaltungen über eine begrenzte Projektion. Tickets gelten ausschließlich für ihren konkreten Termin.
 
@@ -42,6 +44,6 @@ Redaktionelle Benutzer benötigen zusätzlich die passenden Serienrechte. Der Sc
 
 Die neue additive `Migration1793871339EventSeries` läuft nach `Migration1793194127Initial`. Die Initialmigration bleibt unverändert. Bestehende Veranstaltungen behalten IDs, Inhalte, URLs, Ticketbezüge und `seriesId = NULL`; es erfolgt keine automatische Gruppierung. Das Update erfolgt über den regulären Shopware-Plugin-Updateprozess. Danach Administration neu bauen und Assets/Cache über den bestehenden Deploymentablauf aktualisieren.
 
-Das optionale Foundation-Demopaket **series** enthält eine Serie mit Terminen in Berlin und Hamburg und jeweils einem Tickettyp. Zusätzlich legt es unter der Navigation des ausgewählten Verkaufskanals die Kategorie **Veranstaltungsserien** mit einer eigenen CMS-Übersichtsseite an. Die Übersicht unter `/MoorlTicketVendor/Series` zeigt gezielt die Demo-Serie und verlinkt deren Termine. Bereits geladene Pakete erneut importieren, um die Übersicht zu ergänzen.
+Die Foundation-Demodaten enthalten die Serie **Creative Evenings** mit Terminen in Berlin und Hamburg und jeweils einem Tickettyp. Die Kategorie **Veranstaltungsserien** verwendet die gesperrte Standardvorlage **Ticket Vendor - Event series**. Darin verlinkt das statische Serienlisting auf die veröffentlichten Serien.
 
-Das Paket ist unabhängig vom Paket **standard** und verwendet eine eigene Kennung für die Entfernung seiner Demodaten. Selbst ergänzte Unterkategorien und anderweitig verwendete Übersichtslayouts bleiben beim Entfernen erhalten. Es erzeugt keine Kunden, Tickets oder Check-ins.
+Die Serie und ihre Übersicht gehören zum Foundation-Demopaket **standard**. Selbst ergänzte Unterkategorien und anderweitig verwendete Übersichtslayouts bleiben bei dessen Entfernung erhalten.
