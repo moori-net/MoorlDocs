@@ -6,9 +6,9 @@ A series provides shared content for multiple events. Membership is optional; st
 
 Create a series under **Catalogues → Event series**. Edit shared text, media, publication settings, SEO and the series CMS layout there. The **Dates** tab shows the standard entity grid. **Assign an existing event** in the top action bar opens a modal to select and explicitly assign an event. **Generate dates** opens a separate modal from the same action bar. Save a new standalone event before assigning it to a series.
 
-In the storefront, linked events use the series name, description, teaser, keywords, cover, banner and metadata. Their local content is not displayed or searched in the storefront while linked. In Administration, the event’s own texts, images and metadata remain visible and editable; lists and selectors use local content. There is no inheritance notice or separate series preview. Change or clear membership through the optional **Event series** field. Dates, time zones, venues, prices, ticket types, capacities, programmes and guest lists remain specific to each event. Venue descriptions, ticket type text and guest-list rules remain local.
+Linked events display their own content. When a field is empty on an event, the storefront uses the corresponding series value. This applies to the name, introduction, description, keywords, cover, banner, banner colour and SEO metadata. Search uses the displayed text and the series name. In Administration, edit the event’s own text, images and metadata and manage membership through the optional **Event series** field. Dates, time zones, venues, prices, ticket types, capacities, programmes and guest lists are specific to each event.
 
-Detaching copies the current shared series content, translations and media references into the event. It then becomes independently editable. A series with assigned events cannot be deleted.
+Detaching fills the event’s empty fields with the current series values, including translations and media references. It then becomes independently editable. A series with assigned events cannot be deleted.
 
 ## Publication
 
@@ -20,7 +20,7 @@ Save the series and open **Generate dates** from its top action bar. Choose a sa
 
 There are at most 250 dates per preview and a five-year horizon when using an end date. Dates retain their local time across daylight-saving changes. Nonexistent or ambiguous local times are rejected. Monthly recurrence is not included.
 
-Venue and operative settings are copied from the template, while shared content comes from the target series. Tickets, orders, customers, check-ins, registrations, sales counters, stages, performances and guest-list secrets are not copied. New guest lists are disabled initially. Repeating generation skips existing slots without changing existing events or activation settings. Changed inputs or template data require a new preview.
+New events copy the template event’s entered content, venue and operational settings. Empty content fields use the defaults from the target series. Tickets, orders, customers, check-ins, registrations, sales counters, stages, performances and guest-list secrets are not copied. New guest lists are disabled initially. Repeating generation skips existing slots without changing existing events or activation settings. Changed inputs or template data require a new preview.
 
 ## CMS and search
 

@@ -6,9 +6,9 @@ Eine Serie bündelt gemeinsame Inhalte mehrerer Veranstaltungen. Die Zuordnung i
 
 Unter **Kataloge → Veranstaltungsserien** eine Hauptveranstaltung anlegen und Texte, Medien, Veröffentlichung, SEO und CMS-Layout pflegen. Der Tab **Termine** zeigt die Veranstaltungen im normalen Entity-Grid. Über **Vorhandene Veranstaltung zuordnen** in der oberen Aktionsleiste wird eine Veranstaltung im Modal ausgewählt und ausdrücklich zugeordnet. **Termine generieren** öffnet dort den Generator als eigenes Modal. Eine neue einzelne Veranstaltung zunächst speichern und danach zuordnen.
 
-Zugeordnete Veranstaltungen zeigen ihren eigenen Namen und Flyer. Fehlt einer dieser Werte, verwendet die Storefront den entsprechenden Wert der Serie. Die Suche findet Termine über den Veranstaltungsnamen und den Seriennamen. Beschreibung, Teaser, Suchbegriffe, Banner und Meta-Inhalte kommen aus der Serie. Die SEO-URLs der Termine verwenden die gespeicherten Veranstaltungsdaten. Im Admin lassen sich die eigenen Texte, Bilder und Metadaten der Veranstaltung bearbeiten. Listen und Auswahlfelder zeigen die eigenen Werte. Das optionale Feld **Veranstaltungsserie** steuert die Zuordnung. Datum, Zeitzone, Ort, Ortsbeschreibung, Preise, Tickettypen, Tickettyptexte, Kontingente, Programm und Gästelistenregeln werden am Termin gepflegt.
+Zugeordnete Veranstaltungen zeigen ihre eigenen Inhalte. Wenn ein Feld am Termin leer ist, verwendet die Storefront den entsprechenden Wert der Serie. Das gilt für Name, Einleitung, Beschreibung, Suchbegriffe, Flyer, Banner, Bannerfarbe und SEO-Metadaten. Die Suche berücksichtigt die angezeigten Texte und den Seriennamen. Die SEO-URLs der Termine verwenden die gespeicherten Veranstaltungsdaten. Im Admin lassen sich die eigenen Texte, Bilder und Metadaten der Veranstaltung bearbeiten. Listen und Auswahlfelder zeigen die eigenen Werte. Das optionale Feld **Veranstaltungsserie** steuert die Zuordnung. Datum, Zeitzone, Ort, Ortsbeschreibung, Preise, Tickettypen, Tickettyptexte, Kontingente, Programm und Gästelistenregeln werden am Termin gepflegt.
 
-Beim Abtrennen übernimmt die Veranstaltung die aktuell angezeigten Serieninhalte einschließlich Übersetzungen und Medienreferenzen und behält ihren eigenen Namen und Flyer. Danach ist sie ein unabhängig bearbeitbares Einzelevent. Ein Wechsel der Serie ist eine ausdrückliche Zuordnungsaktion. Eine Serie mit zugeordneten Veranstaltungen lässt sich nicht löschen.
+Beim Abtrennen übernimmt die Veranstaltung die aktuell angezeigten Serienwerte in ihre leeren Felder. Das gilt auch für Übersetzungen und Medienreferenzen. Danach ist sie ein unabhängig bearbeitbares Einzelevent. Ein Wechsel der Serie ist eine ausdrückliche Zuordnungsaktion. Eine Serie mit zugeordneten Veranstaltungen lässt sich nicht löschen.
 
 ## Veröffentlichung
 
@@ -18,7 +18,7 @@ Die Option **Gelistet** steuert die Auffindbarkeit in dynamischen Serienlisten u
 
 ## Termine generieren
 
-Die Serie speichern und oben **Termine generieren** öffnen. Im Modal einen gespeicherten Mustertermin auswählen. Dessen Zeitzone, Ort, operative Einstellungen und Tickettypen werden als Vorlage verwendet. Die gemeinsamen Inhalte kommen von der gewählten Zielserie. Nach erfolgreicher Generierung schließt sich das Modal und die Terminliste wird aktualisiert; ungespeicherte Änderungen an der Serie bleiben erhalten.
+Die Serie speichern und oben **Termine generieren** öffnen. Im Modal einen gespeicherten Mustertermin auswählen. Neue Termine übernehmen dessen gepflegte Inhalte, Zeitzone, Ort, operative Einstellungen und Tickettypen. Für leere Inhaltsfelder gelten die Standardwerte der Zielserie. Nach erfolgreicher Generierung schließt sich das Modal und die Terminliste wird aktualisiert; ungespeicherte Änderungen an der Serie bleiben erhalten.
 
 1. Lokalen Beginn festlegen.
 2. **Intervall in Tagen** wählen, beispielsweise alle 3 oder 14 Tage, oder **Wochentage**, beispielsweise Montag und Donnerstag jeder Woche.
