@@ -1,132 +1,32 @@
----
-description: Dieses Plugin bietet eine nahtlose und unabhängige Integration zu der EBICS-Schnittstelle Ihrer Hausbank. Automatischer Abgleich von SEPA-Lastschriften und Zahlungen via Vorkasse.
-tags:
-  - EBICS
-  - Banking Software
-  - SEPA
-  - Lastschrift
-  - Vorkasse
-  - Rechnung
----
+# Bankabgleich mit EBICS und FinTS 2.7.0
 
-# EBICS 3.0 BankConnect
+Diese Version setzt eine Neuinstallation voraus. Die frühere Datenstruktur und die Schlüssel früherer Versionen werden nicht übernommen. Ein Update von 0.x ist nicht vorgesehen. Vor dem Umstieg die bisherigen Geschäftsdaten separat sichern. 2.7.0 löscht die alten Daten nicht.
 
-Dieses Plugin bietet eine nahtlose und unabhängige Integration zu der EBICS-Schnittstelle Ihrer Hausbank. Automatischer Abgleich von SEPA-Lastschriften und Zahlungen via Vorkasse.
+## Einrichtung
 
-![Vorschau](images/preview.png)
+1. Shopware 6.7.15 oder höher innerhalb der unterstützten 6.7-Reihe und MoorlFoundation ab 1.7.117 verwenden. Administration und Storefront bauen, Worker und geplante Aufgaben betreiben. In der Plugin-Konfiguration den automatischen Abruf zunächst ausgeschaltet lassen.
+2. Unter **Bestellungen → Bankabgleich → Bankkonten** den Kontoinhaber, die IBAN und die Währung eintragen. Für den Einzug zusätzlich BIC und Gläubiger-ID angeben. Benutzer-IDs geben Zugriff auf alle Zahlungswege des Kontos. Nur Benutzer mit Zuständigkeit für alle beteiligten Verkaufskanäle freischalten. Die Rolle Einrichtung hat Zugriff auf alle Konten. Rechte für Zuordnung, Bankdaten, Abruf und Einzugsfreigabe getrennt vergeben.
+3. Unter **Zugänge** EBICS oder FinTS einrichten. Für zwei Protokolle am selben Konto zwei Zugänge verwenden. Die URL muss ein öffentlicher HTTPS-Bankendpunkt sein. Den Netzwerkzugriff des Workers und des Webservers auf die verwendeten Bankziele begrenzen.
+   - EBICS 3.0 mit Host-, Partner- und Teilnehmer-ID anlegen. Über „Einrichten“ Schlüssel erzeugen, INI und HIA einzeln ausführen und den Bankbrief der Bank übergeben. Nach Freischaltung HPB abrufen, beide SHA-256-Zertifikatfingerabdrücke unabhängig mit den Bankangaben prüfen und Berechtigungen laden.
+   - FinTS mit registrierter Produktkennung, BLZ, Benutzerkennung, PIN, TAN-Verfahren und gegebenenfalls TAN-Medium anlegen. Die Bank muss XML-Umsätze über HKCAZ bereitstellen. Die erste Kontoprüfung erfolgt beim Abruf.
+4. Eine **Kontoquelle** mit Startdatum anlegen. Die erste Quelle wird Hauptquelle und aktiviert das Konto. Weitere Quellen liefern Vergleichsnachweise. Beim Wechsel der Hauptquelle den Wechseltag separat prüfen. Die neue Quelle bucht erst ab dem Folgetag. Den ersten Abruf auslösen und unter **Abrufe** Ergebnis und etwaige Freigabe prüfen. Bei App-Freigabe das TAN-Feld leer lassen. Ein Lauf umfasst höchstens 31 Tage. Den Verlauf bis heute nachholen. Bei vorübergehenden Transportfehlern ist ein erneuter Abruf nach einer Stunde möglich. Andere Fehler und abgelaufene Freigaben vor einem manuellen Neustart klären.
+5. Unter **Zahlungswege** Verkaufskanal, Shopware-Zahlungsart und Kontowährung verbinden. Für Lastschriften eine eigene Zahlungsart mit passendem Standard-Handler verwenden. Den ersten erfolgreichen Abruf abwarten. Bei Lastschrift zusätzlich die Einzugsquelle auswählen.
+6. Erst nach Abgleich der Testauszüge und Prüfung der Shopware-Flows den stündlichen Abruf aktivieren. Der Abruf-Task läuft alle fünf Minuten. Der Einzug läuft unabhängig davon alle zehn Minuten.
 
----
+## Klärung und Auszahlung
 
-## Plugin erwerben
+Der Kontoauszug zeigt die gebuchten Umsätze. Ein eindeutiger Eingang über 40 Euro zu einer Transaktion von 100 Euro führt zu „teilweise bezahlt“. Weitere 70 Euro führen zu „bezahlt“ und einem Rückzahlungsvorschlag von 10 Euro. Manuelle Zuordnungen erfordern Vorschau, Begründung und abschließende Bestätigung. Sie sind endgültig. Umsätze können nicht gelöscht werden.
 
-Das Plugin kann in den folgenden Stores erworben werden. Wenn Sie bereits einen Shopware-Account besitzen, nutzen Sie bitte **immer zuerst** den Link zum **Shopware Community Store**, da es bei alternativen Stores zu Problemen mit der Lizenzierung kommen kann. Ist ein Plugin **nicht** im Shopware Community Store verfügbar, wird es exklusiv in einem der alternativen Stores angeboten.
+Eine gewünschte Kaufpreiserstattung am zugeordneten Eingang vorschlagen. **Jede Rückzahlung selbst im Banking ausführen.** Empfänger, Betrag und Referenz prüfen. Die angezeigte RP-Referenz exakt übernehmen. Ein Vermerk allein ändert den Saldo nicht. Der nächste eindeutig passende gebuchte Ausgang mit Empfänger-IBAN und Referenz verringert den offenen Betrag. Teilbeträge sind möglich. Eine reine Überschussrückzahlung verändert den Bezahlstatus nicht.
 
-- [Shopware Community Store](https://store.shopware.com/de/search?search=MoorlEbics) *(empfohlen)*
-- [moori Plugin Store](https://moori-plugin-store.com/MoorlEbics)
-- [Shopelfen Store](https://www.shopelfen.de/) *(im Aufbau)*
+Unklare Zahlungen bleiben in den Klärfällen sichtbar. Eine kontobezogene IBAN-Regel erst nach Vorschau speichern. Die optionale Frist beginnt beim ersten Import, 0 deaktiviert sie. Manuell wieder geöffnete Einträge bleiben zur Prüfung gesperrt. Rücklastschriften und Verdachtsfälle separat prüfen. Die Klärung dokumentieren und bei fehlendem Original oder unbelegter Gebühr keine Ausgleichszahlung erfinden.
 
+## SEPA-Einzug
 
-**Wichtiger Hinweis:** Sie benötigen das Foundation Plugin, welches Ihnen kostenlos zur Verfügung steht: [moori Foundation](../MoorlFoundation/index.md)
+Nur explizit freigeschaltete Einzugszugänge verwenden. Der Betrag muss unter dem Limit liegen, 0 erlaubt unbegrenzte Beträge. Im Checkout wird ein neues einmaliges CORE-Mandat erteilt. Unter **Lastschriften** exakten Betrag, Mandat und Fälligkeit prüfen, den Zahler vorab informieren und den Versandnachweis spätestens 14 Tage vor Fälligkeit erfassen. Das Plugin versendet diese Vorabinformation nicht selbst.
 
+Der Einzugstask plant die automatische Einreichung drei Bankarbeitstage vor Fälligkeit zwischen 8 und 12 Uhr Kontolokalzeit. Die Bankfristen vorab prüfen. Eine Änderung des offenen Betrags vor Versand erfordert eine neue Vorabinformation. App- oder TAN-Freigaben nur nach Kontrolle des Auftrags bestätigen. Bei unklarer Antwort den Bankstatus klären. Der Auftrag bleibt gegen erneute Einreichung gesperrt. Erst die Auszugsgutschrift bestätigt die Zahlung.
 
----
+## Betrieb
 
-## Ersteinrichtung
-
-### Checkliste
-
-#### EBICS 3.0 bei der Bank beantragen
-
-Folgende Geschäftsvorfälle werden benötigt:
-
-> _Es können Einrichtungs- und monatliche Gebühren anfallen._
-
-1. Mindestanforderungen:
-    - Kurzfristige Vormerkposten (camt.052) - ServiceName: `STM`, Scope: `DE`, MsgName: `camt.052`, Container: `ZIP`
-    - Tagesauszüge (camt.053) - ServiceName: `EOP`, Scope: `DE`, MsgName: `camt.053`, Container: `ZIP`
-
-2. Optional: Lastschrift (Gläubiger ID von der Bundesbank kann später beantragt werden)
-    - SEPA-Lastschrift (Basis) - ServiceName: `SDD`, ServiceOption: `COR`, MsgName: `pain.008`
-
-3. Optional: Überweisung (Für Rückerstattungen)
-    - SEPA-Überweisung - ServiceName: `SCT`, MsgName: `pain.001`
-
-> ❗ Empfehlung: Option 3. stellt ein Sicherheitsrisiko dar, wenn das EBICS-Konto nicht im Vier-Augen-Prinzip arbeitet (VEU). Bei Nichtgebrauch explizit ausschließen!
-
-#### Gläubiger ID beantragen
-
-Die Gläubiger ID ist essenziell für SEPA-Lastschriften, die Beantragung läuft vollständig online. Die Bearbeitungszeit beträgt meistens nur wenige Werktage. 
-
-<http://www.glaeubiger-id.bundesbank.de>
-
-### Einrichtung der Bank
-
-1. **Bankeinstellungen öffnen**  
-   Navigieren Sie zu **Einstellungen → EBICS Banken**.
-
-2. **Keyring-Passwort setzen**  
-   Bevor Sie Ihre Bank einrichten, müssen Sie ein globales Passwort zur Verschlüsselung Ihrer EBICS-Dateien festlegen:
-    - Klicken Sie oben rechts auf **Keyring-Passwort erstellen oder ändern**
-    - Vergeben Sie ein **sechsstelliges Passwort**
-
-3. **Bank hinzufügen**
-    - Klicken Sie oben rechts auf **Hinzufügen**
-    - Füllen Sie alle Pflichtfelder aus (Kunden-ID, Teilnehmer-ID, URL des EBICS-Servers etc.)
-
-4. **Verbindung initialisieren**  
-   Die Initialisierung erfolgt in mehreren Schritten:
-
-    1. **Keyring-Datei anlegen**
-        - Eine verschlüsselte Schlüsselbund-Datei wird erstellt.
-
-    2. **INI- und HIA-Anfrage senden**
-        - Ihre öffentlichen Schlüssel werden an die Bank übertragen.
-        - **Fehler an dieser Stelle:** Prüfen Sie, ob Ihr EBICS-Zugang bereits freigeschaltet ist und ob Kunden-ID und Teilnehmer-ID korrekt eingetragen sind.
-
-    3. **INI-Brief erzeugen**
-        - Das Plugin erstellt ein PDF mit den Schlüssel-Hashes.
-        - Dieses Dokument muss von einer berechtigten Person unterschrieben und an die Bank übermittelt werden.
-        - **Hinweis:** Bei Testzugängen ist dieser Schritt häufig nicht erforderlich.
-
-    4. **HPB-Anfrage senden**
-        - Die öffentlichen Bankschlüssel werden abgerufen und in der Keyring-Datei gespeichert.
-        - Nach erfolgreicher HPB-Anfrage ist die Verbindung zur Bank aktiv.
-
-> 💡 **Tipp:** Es wird stets die letzte Fehlermeldung der Bank angezeigt.  
-> Sobald keine Fehlermeldung mehr erscheint, wurde der Zugang erfolgreich eingerichtet.
-
-5. **Optionale Felder ausfüllen**
-    - Hinterlegen Sie eine Gläubiger-Identifikationsnummer, falls Sie SEPA-Lastschriften nutzen möchten
-    - Weisen Sie alle relevanten Zahlungsarten zu (z. B. Vorkasse, Rechnung, SEPA-Lastschrift)
-
----
-
-### Plugin-Einstellungen
-
-- Weisen Sie den Zahlungsarten explizit ihren Verwendungszweck zu.
-- Achten Sie darauf, **keine Zahlungsart doppelt** zuzuweisen.
-
----
-
-## Technischer Hinweis
-
-Das Plugin verwendet die Standard-Status von Shopware:
-
-- `open`
-- `authorized`
-- `paid`
-- `refunded`
-- `chargeback`
-- `failed`
-
-> ❗ Benutzerdefinierte Status werden **nicht unterstützt**.
-
-Zusätzliche Hinweise:
-
-- Welche Geschäftsvorfälle verfügbar sind, hängt von Ihrer Bank ab.  
-  Nicht unterstützte Aufträge führen zu einer Fehlermeldung.
-- **Direktfreigaben** für Auszahlungen (Rückerstattungen) sind nur mit **Einzelunterschrift** möglich.  
-  Für eine Freigabe nach dem Vier-Augen-Prinzip ist ein externer EBICS-Client (z. B. SFirm) erforderlich.
-- **SEPA-Lastschriftmandate** können nur erstellt werden, wenn eine gültige Gläubiger-Identifikationsnummer in den Bankeinstellungen hinterlegt ist.  
-  Andernfalls werden diese Bestellungen abgebrochen.
-- **Logs:** Sie können sämtliche Vorgänge in den Protokolldateien unter `var/logs/moorl_ebics_*.log` nachverfolgen.
+Das private Verzeichnis `var/moorl-ebics-private` außerhalb des öffentlichen Webverzeichnisses auf persistentem, zugriffsgeschütztem Speicher betreiben. Es muss für PHP und alle Worker gleich sein. Vor dem ersten Start bereitstellen und gemeinsam mit der Datenbank gesichert wiederherstellen können. Der Verlust der Schlüssel verhindert den Zugriff auf verschlüsselte Daten. Bei einer erneuten Aktivierung derselben Version die Daten beibehalten.

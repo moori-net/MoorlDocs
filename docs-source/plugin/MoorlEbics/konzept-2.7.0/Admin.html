@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Bankabgleich · Admin-Entwurf 2.7.0</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f46;--sub:#556d82;--line:#d7e1e9;--blue:#006bb8;--light:#e9f4ff;--green:#00694e;--red:#ad3040;--amber:#864900}
+body{margin:0;background:#f3f6f9;color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:1220px;margin:auto;padding:0 36px}
+.top,.row,.end,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top,.row{justify-content:space-between}
+.top{padding:24px 0 15px}
+h1,h2,h3,p{margin:0}h1{font-size:26px;font-weight:650;letter-spacing:-.7px}h2{font-size:18px;font-weight:620}h3{font-size:15px}
+small,.muted,.path{color:var(--sub);font-size:13px}.path{margin-bottom:3px}
+button,input,select{font:inherit;color:inherit;border:1px solid #becedc;border-radius:6px;background:white;padding:8px 13px}
+button{cursor:pointer;font-weight:600;transition:background .12s}
+button:hover{background:#eff7ff;border-color:#86bfe8}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #69b6ec;outline-offset:3px}
+button.blue{background:var(--blue);border-color:var(--blue);color:white}button.blue:hover{background:#005997}
+button.link{border:none;background:none;color:var(--blue);padding:4px}button.link:hover{text-decoration:underline}
+nav{gap:26px;flex-wrap:nowrap;overflow-x:auto}nav button{white-space:nowrap;padding:11px 1px;border:none;border-bottom:3px solid transparent;border-radius:0;color:var(--sub);font-weight:550}
+nav button[aria-current=page]{border-color:#0087dd;color:var(--blue)}
+main.wrap{padding-top:23px;padding-bottom:50px}
+.account{margin-bottom:18px;gap:6px}.account strong{font-size:15px}
+.pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:5px;font-size:12px;line-height:18px;font-weight:630;white-space:nowrap;color:var(--blue);background:var(--light)}
+.warn{background:#fff1d9;color:var(--amber)}.bad{background:#ffeaeb;color:var(--red)}.ok{background:#e2f6ec;color:var(--green)}.grey{background:#eaf0f4;color:#496174}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 21px}
+.box,.tile{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:0 2px 3px #26486805}
+.tile{padding:16px 18px;font-weight:400;text-align:left;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.tile div{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:14px;font-weight:600}
+.tile b{font-size:31px;line-height:1.26;letter-spacing:-1px;font-weight:620}
+.tile:hover{background:white;box-shadow:0 2px 7px #386f9c14}
+.arrow{font-size:17px;color:var(--sub)}.hot b{color:var(--red)}
+.box+.box{margin-top:18px}
+.inset{padding:20px 22px}.head{padding:16px 21px;border-bottom:1px solid var(--line)}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
+th{background:#f8fafc;color:var(--sub);font-size:12px;font-weight:600}
+th,td{padding:12px 15px}th:first-child,td:first-child{padding-left:21px}td{border-top:1px solid #e6edf2}
+tr:first-child td{border-top:0}td:last-child,th:last-child{padding-right:21px;text-align:right}td small{display:block}
+.num{text-align:right;font-weight:600}td.num{font-size:15px}.in{color:var(--green)}
+.help{padding:15px 20px;background:#e8f4ff;border:1px solid #cce4f9;color:#21496d;border-radius:8px;margin-top:18px}
+.help p{margin-top:3px}
+dialog{max-width:min(660px,94vw);width:100%;padding:0;color:inherit;border:0;border-radius:12px;box-shadow:0 20px 70px #112c4940}
+dialog::backdrop{background:#17344c77}
+dialog .body{padding:20px 23px}dialog .end{padding:16px 22px;justify-content:flex-end;border-top:1px solid var(--line)}
+dl{display:grid;grid-template-columns: minmax(110px,1fr) 1.6fr;gap:9px 16px;margin:0 0 16px}
+dt{color:var(--sub)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.summary{background:#f4f8fb;padding:14px 16px;border-radius:7px;margin:12px 0}.summary .row{padding:3px 0}
+label{font-weight:600;display:block;margin:10px 0 6px}
+select{max-width:100%;width:100%;font-weight:400}
+.bar{background:#e3edf6;height:11px;border-radius:3px;overflow:hidden;margin:10px 0 20px}
+.bar i{display:block;background:var(--blue);height:100%}
+#notice:not(:empty){padding:12px 16px;border-radius:7px;margin:0 0 16px;color:var(--green);background:#dff4e9}
+.empty{padding:36px 22px;text-align:center;color:var(--sub)}
+footer{color:var(--sub);font-size:12px;text-align:center;margin-top:22px}
+@media(max-width:850px){.kpis{grid-template-columns:1fr 1fr}.wrap{padding:0 16px}nav{gap:18px}.top{padding:16px 0}.tile{padding:12px}.tile div{font-size:13px}.row{align-items:flex-start}.end{gap:9px}.inset{padding:16px}}
+@media(max-width:480px){.kpis{gap:8px}.tile b{font-size:25px}.tile small{font-size:11px}.arrow{display:none}.tile div{font-size:12px}.wrap{padding:0 10px}.top{gap:8px}button{padding:7px 10px}}
+@media(max-width:680px){
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px}
+nav button{font-size:13px;padding:8px 0}
+nav button:last-child{grid-column:1/-1}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+table,tbody{display:block}
+tr{display:grid;grid-template-columns:1fr auto;align-items:center;padding:11px 15px;gap:6px 10px}
+tr+tr{border-top:1px solid var(--line)}
+td,td:first-child,td:last-child{padding:0;border:none;white-space:normal;overflow-wrap:anywhere}
+td:first-child{color:var(--sub);grid-column:1/-1;font-size:12px}
+td:nth-child(3){white-space:nowrap}td:nth-child(5):not(:last-child){text-align:right}
+td:last-child{grid-column:1/-1}
+}
+button:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top">
+<div><div class="path">Bestellungen &nbsp; / &nbsp; MoorlEbics &nbsp; / &nbsp; 2.7.0</div><h1>Bankabgleich</h1></div>
+<div class="end"><span class="pill grey">Interaktiver Entwurf</span><button onclick="location.reload()">Demo zurücksetzen</button></div>
+</div><nav id="nav" aria-label="Ansichten"></nav>
+</div></header>
+<main class="wrap">
+<div class="row account"><div><strong>Geschäftskonto</strong> &nbsp; <span class="muted">DE•• •••• 2408 &nbsp; · &nbsp; EUR</span></div>
+<div class="end"><span id="access"></span><span class="muted" id="sync"></span></div></div>
+<div id="notice" role="status"></div>
+<div id="content"></div>
+<footer>Konzept mit fiktiven Daten · Keine Bankverbindung · Änderungen gelten nur bis zum Neuladen</footer>
+</main>
+<dialog id="modal" aria-labelledby="heading"></dialog>
+<script>
+const el = id => document.getElementById(id)
+const money = cents => (cents/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'})
+const dialog = el('modal')
+const views = ['Dashboard','Klärung','Umsätze','Rückzahlungen','Statistik','Zugänge','Lastschriften']
+const btn = (label,fn,cls='') => `<button type="button" class="${cls}" onclick="${fn}">${label}</button>`
+const pill = (text,c='') => `<span class="pill ${c}">${text}</span>`
+const detail = pairs => '<dl>'+pairs.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')+'</dl>'
+const info = (title,copy) => `<div class="help"><strong>${title}</strong><p>${copy}</p></div>`
+const payment = {id:2, date:'17.12.', name:'L. Berger', ref:'Nachzahlung', amount:7000, stage:'open', order:''}
+const foreign = {id:3,date:'16.12.',name:'Nord Logistik',ref:'Abrechnung 12',amount:2700,stage:'open',order:''}
+const charge = {id:1,date:'17.12.',name:'J. Peters',ref:'Rückgabe · MD-620',amount:-10300,stage:'return',order:'10479'}
+const rows = [
+ charge, payment, foreign,
+ {id:4,date:'16.12.',name:'M. Stern',ref:'Z-10480-N8F2',amount:12500,stage:'fixed',order:'10480'},
+ {id:5,date:'15.12.',name:'L. Berger',ref:'Z-10482-K7M4',amount:4000,stage:'fixed',order:'10482'},
+ {id:6,date:'14.12.',name:'J. Peters',ref:'Lastschrift · MD-620',amount:10000,stage:'fixed',order:'10479'},
+ {id:7,date:'14.12.',name:'Eigenes Rücklagenkonto',ref:'Interner Geldtransfer',amount:50000,stage:'rule',order:''}
+]
+const returns = [{order:'10480',amount:500,name:'M. Stern',tail:'8891',ref:'R-10480-H6D8',state:0}]
+const labels = {open:['Nicht zugeordnet','warn'],fixed:['Fest zugeordnet','ok'],return:['Rücklastschrift','bad'],ignored:['Nicht relevant','grey'],rule:['IBAN-Regel','grey'],settled:['Ausgeglichen','ok']}
+const total = a => a.reduce((s,x)=>s+x.amount,0)
+const open = () => rows.filter(r=>r.stage==='open')
+const pending = () => returns.filter(r=>r.state<2)
+const remainder = () => 10000-total(rows.filter(r=>r.order==='10482' && r.amount>0))
+const issues = () => [...(charge.done?[]:[charge]),...open()]
+let view=0,filter='all',mode='both',waiting=false
+const collection={state:'ready',gateway:null,receipt:null}
+const collectionGateway=()=>mode==='fints'?'FinTS':'EBICS'
+function collectionPanel(){
+ const state=collection.state
+ const status={ready:'Geplant',waiting:'Bankfreigabe offen',submitted:'Eingereicht',booked:'Gutschrift gebucht'}[state]
+ const action={
+  ready:btn('Automatischen Einzug simulieren','startCollection()','blue'),
+  waiting:btn('Bankfreigabe ansehen','confirmCollection()','blue'),
+  submitted:btn('Gutschrift simulieren','bookCollection()','blue'),
+  booked:btn('Bankbeleg ansehen','show(collection.receipt)','blue')
+ }[state]
+ const help={
+  ready:'Der geplante Task prüft Mandat und offenen Betrag vor der Einreichung erneut.',
+  waiting:'Die Bank verlangt eine Bestätigung für genau diesen Einzug. Die Freigabe des Umsatzabrufs ist davon unabhängig.',
+  submitted:'Die Bank hat die Einreichung bestätigt. Bezahlt ist die Bestellung erst mit der gebuchten Gutschrift.',
+  booked:'Die Gutschrift wurde der Bestellung fest zugeordnet. Ein weiterer Einzug ist ausgeschlossen.'
+ }[state]
+ const data=detail([['Bestellung','#10485 · A. Winter'],['Betrag','85,00 €'],['Mandat','MD-625 · CORE · einmalig'],['Vorabinformation','02.12.2026'],['Fälligkeit','18.12.2026'],['Einzugszugang',collection.gateway||collectionGateway()],['End-to-End-ID','SDD-10485-W6Q2'],['Zahlungsstatus',state==='booked'?'Bezahlt':'Offen']])
+ return box('SEPA-Lastschrifteinzug','<div class="inset">'+data+action+info('Simulation ohne Bankkontakt',help)+'</div>',pill(status,state==='booked'?'ok':state==='waiting'?'warn':''))+
+ box('Rücklastschrift · #10479','<div class="inset row"><div>J. Peters · MD-620 · 100,00 € + 3,00 € Gebühr<br><small>Kein automatischer Wiedereinzug</small></div>'+btn('Rückgabe ansehen','show(1)')+'</div>')
+}
+function startCollection(){
+ if(collection.state!=='ready')return
+ collection.gateway=collectionGateway()
+ collection.state=collection.gateway==='FinTS'?'waiting':'submitted'
+ go(6)
+}
+function confirmCollection(){
+ if(collection.state!=='waiting')return
+ popup('FinTS · Lastschrift einreichen',detail([['Mandat','MD-625 · A. Winter'],['Zugunsten','Geschäftskonto · •••• 2408'],['Einzugsbetrag','85,00 €'],['Fälligkeit','18.12.2026']])+info('Beispiel einer Bankfreigabe','Diese Simulation erfordert keine TAN und übermittelt keine Daten.'),btn('Später','dialog.close()')+btn('Einzugsfreigabe simulieren','authorizeCollection()','blue'))
+}
+function authorizeCollection(){
+ if(collection.state!=='waiting')return
+ collection.state='submitted'
+ go(6)
+}
+function bookCollection(){
+ if(collection.state!=='submitted')return
+ collection.state='booked'
+ collection.receipt=rows.length+1
+ rows.unshift({id:collection.receipt,date:'18.12.',name:'A. Winter',ref:'SDD-10485-W6Q2',amount:8500,stage:'fixed',order:'10485',source:mode==='fints'?'FinTS':'EBICS'})
+ go(6,'all','85,00 € fest zugeordnet. Bestellung #10485 ist bezahlt.')
+}
+function setMode(value){
+ mode=value
+ waiting=false
+ go(5,'all','Beispielansicht geändert. Historische Buchungen bleiben unverändert.')
+}
+function auth(){
+ popup('FinTS · Umsatzabruf bestätigen',detail([['Zweck','Kontoumsätze abrufen'],['Konto','Geschäftskonto · •••• 2408'],['Verfahren','Bestätigung per App'],['Status',pill('Bestätigung ausstehend','warn')]])+info('Simulation ohne Bankkontakt','In der echten Anwendung würde die Bank eine Bestätigung in ihrer App verlangen. Hier sind keine Zugangsdaten erforderlich.'),btn('Später','dialog.close()')+btn('Bestätigung simulieren',`waiting=false;go(0,'all','FinTS-Abruf fortgesetzt. Keine neuen Umsätze.')`,'blue'))
+}
+
+function table(headers,data){
+ return data.length ? `<div class="scroll"><table><thead><tr>${headers.map(h=>'<th'+(h==='Betrag'?' class="num"':'')+'>'+h+'</th>').join('')}</tr></thead><tbody>${data.join('')}</tbody></table></div>` : '<div class="empty">Keine Einträge in dieser Auswahl.</div>'
+}
+function box(title,inner,action=''){
+ return `<section class="box"><div class="row head"><h2>${title}</h2>${action}</div>${inner}</section>`
+}
+function grid(list,title,more=''){
+ return box(title, table(['Gebucht','Gegenpartei und Zweck','Betrag','Status','Bestellung','Aktion'],list.map(r=>`<tr>
+ <td>${r.date}</td><td><strong>${r.name}</strong><small>${r.ref}</small></td>
+ <td class="num ${r.amount>0?'in':''}">${r.amount>0?'+':''}${money(r.amount)}</td>
+ <td>${pill(...labels[r.stage])}${r.done?'<small>Geklärt</small>':''}</td><td>${r.order?'#'+r.order:'–'}</td>
+ <td>${btn(r.stage==='open'?'Prüfen':r===charge&&!r.done?'Fall öffnen':'Details','show('+r.id+')','link')}</td></tr>`)),more)
+}
+function tile(title,n,subtitle,to,hot=false){
+ return `<button class="tile ${hot?'hot':''}" onclick="${to}"><div>${title}<span class="arrow">→</span></div><b>${n}</b><small>${subtitle}</small></button>`
+}
+function repaymentTable(){
+ return box('Rückzahlungen',table(['Bestellung','Empfänger','Betrag','Status','Aktion'],returns.map((r,i)=>`<tr><td>#${r.order}</td><td>${r.name}<small>${r.ref}</small></td><td class="num">${money(r.amount)}</td><td>${pill(['Vorgeschlagen','Beleg ausstehend','Ausgeglichen'][r.state],r.state===2?'ok':'warn')}</td><td>${btn('Ansehen','repay('+i+')','link')}</td></tr>`)))
+}
+function render(){
+ el('access').innerHTML=(mode!=='fints'?pill('EBICS aktiv','ok')+' ':'')+(mode!=='ebics'?pill(waiting?'FinTS wartet':'FinTS aktiv',waiting?'warn':'ok'):'')
+ el('nav').innerHTML=views.map((v,i)=>`<button onclick="go(${i})" ${i===view?'aria-current="page"':''}>${v}</button>`).join('')
+ el('sync').textContent='Letzter Abruf '+(collection.state==='booked'||returns.some(r=>r.state===2)?'18.12.2026':'17.12.2026')+' · 09:00 Uhr'
+ let out=''
+ const authBanner=waiting?`<div class="box inset row" style="margin-bottom:18px"><div><h3>FinTS benötigt eine Bestätigung</h3><p class="muted">${mode==='both'?'EBICS läuft weiter. Die Kontrollquelle wartet auf eine App-Bestätigung.':'Die Bank wartet auf die Bestätigung des Umsatzabrufs.'}</p></div>${btn('Abruf bestätigen','auth()','blue')}</div>`:''
+ if(view===0){
+  out='<div class="kpis">'+
+   tile('Rücklastschriften',charge.done?0:1,charge.done?'Alle geklärt':'1 Fall mit Gebühr', "go(1,'return')",!charge.done)+
+   tile('Nicht zugeordnet',open().length,money(total(open()))+' Eingänge',"go(1,'open')")+
+   tile('Rückzahlungen',pending().length,money(total(pending()))+' ausstehend','go(3)')+
+   tile('Teilzahlungen',remainder()>0?1:0,money(Math.max(0,remainder()))+' offen',"go(2,'partial')")+'</div>'+
+   grid(issues(),'Zur Klärung',btn('Alle Umsätze →','go(2)','link'))+
+   repaymentTable()
+  if(payment.stage==='open') out+=info('Beispiel ausprobieren','Bei L. Berger auf „Prüfen“ klicken und die 70 € der Bestellung 10482 zuordnen. Danach lässt sich der Ausgleich der Überzahlung im nächsten Auszug simulieren.')
+ }
+ if(view===1){
+  const list=filter==='return'?issues().filter(r=>r===charge):filter==='open'?open():issues()
+  out=grid(list,filter==='return'?'Rücklastschriften':filter==='open'?'Nicht zugeordnet':'Zur Klärung',btn('Alle Fälle','go(1)','link'))
+ }
+ if(view===2){
+  const list=rows.filter(r=>filter==='all'||filter==='ignored'&&['rule','ignored'].includes(r.stage)||filter==='partial'&&r.order==='10482'&&remainder()>0||filter==='income'&&r.amount>0&&!['rule','ignored'].includes(r.stage)||filter==='fixed'&&r.order&&r.amount>0)
+  out=grid(list,({all:'Alle Umsätze',ignored:'Nicht relevant',partial:'Teilzahlungen',income:'Relevante Eingänge',fixed:'Zugeordnete Eingänge'})[filter],`<div class="end">${btn('Alle','go(2)','link')}${btn('Nicht relevant',"go(2,'ignored')",'link')}</div>`)
+  if(filter==='partial'&&remainder()>0) out+=info('Bestellung #10482 · Teilweise bezahlt',money(10000-remainder())+' von 100,00 € bezahlt. Noch offen sind '+money(remainder())+'.')
+ }
+ if(view===3){
+  out=repaymentTable()+info('Ausführung im eigenen Banking','Ein Vermerk ändert den Zahlungsstatus nicht. Erst ein gebuchter Kontoausgang schließt den Vorgang ab.')
+ }
+ if(view===4){
+  const income=rows.filter(r=>r.amount>0&&!['rule','ignored'].includes(r.stage))
+  const fixed=income.filter(r=>r.order)
+  const auto=fixed.filter(r=>!r.manual)
+  const rate=100*auto.length/income.length
+  out=box('Zahlungseingänge · Dezember 2026',`<div class="inset">
+  <div class="row"><strong>Automatisch zugeordnet</strong><strong>${rate.toLocaleString('de-DE',{maximumFractionDigits:1})} %</strong></div>
+  <div class="bar"><i style="width:${rate}%"></i></div>
+  ${detail([['Relevante Eingänge',btn(income.length+' · '+money(total(income)),"go(2,'income')",'link')],['Davon fest zugeordnet',btn(fixed.length+' · '+money(total(fixed)),"go(2,'fixed')",'link')],['Davon automatisch',auto.length+' von '+income.length+' relevanten Eingängen'],['Ungeklärte Eingänge',btn(money(total(open())),"go(1,'open')",'link')],['Offene Rückzahlungen',btn(money(total(pending())),'go(3)','link')],['Rücklastschrift',btn('100,00 € zzgl. 3,00 € Gebühr','show(1)','link')]])}
+  <p class="muted">Die Quote bezieht sich auf die Anzahl der Eingänge. Vormerkungen und nicht relevante Umsätze sind ausgenommen.</p></div>`)
+ }
+ if(view===5){
+  const connections=[]
+  if(mode!=='fints')connections.push(['EBICS 3.0',pill('Führende Quelle','ok')+' &nbsp; camt.053 und camt.052'])
+  if(mode!=='ebics')connections.push(['FinTS 3.0',(mode==='both'?pill('Kontrollquelle'):pill('Führende Quelle','ok'))+' &nbsp; HKCAZ · App-Bestätigung'])
+  out=box('Zugänge zum Geschäftskonto',`<div class="inset"><div class="end" style="margin-bottom:22px">${[['ebics','Nur EBICS'],['fints','Nur FinTS'],['both','EBICS und FinTS']].map(([key,title])=>btn(title,"setMode('"+key+"')",mode===key?'blue':'')).join('')}</div>
+  ${detail([...connections,['Neue SEPA-Einzüge',collectionGateway()+' · CORE'],['Abruf','Alle drei Stunden'],['IBAN-Regel','Rücklagenkonto · DE•• •••• 8021'],['Frist für Fremdzahlungen','Deaktiviert']])}
+  <p class="muted">Die Auswahl simuliert die Konfiguration. Die führende Quelle liefert die Umsätze, eine zweite Quelle dient der Kontrolle.</p>
+  ${mode!=='ebics'&&!waiting?'<br>'+btn('FinTS-Bestätigung anfordern · Demo', 'waiting=true;go(0)'):''}</div>`)
+ }
+ if(view===6)out=collectionPanel()
+ if(view===0&&collection.state==='waiting')out=box('FinTS · Lastschrift bestätigen','<div class="inset row">#10485 · 85,00 € · MD-625'+btn('Bankfreigabe ansehen','confirmCollection()','blue')+'</div>')+'<br>'+out
+ el('content').innerHTML=authBanner+out
+}
+function go(page,f='all',message=''){
+ dialog.close()
+ view=page
+ filter=f
+ el('notice').textContent=message
+ render()
+ window.scrollTo(0,0)
+}
+function popup(title,body,actions=''){
+ dialog.innerHTML=`<div class="row head"><h2 id="heading">${title}</h2>${btn('Schließen','dialog.close()','link')}</div><div class="body">${body}</div>`+(actions?'<div class="end">'+actions+'</div>':'')
+ if(!dialog.open)dialog.showModal()
+}
+
+function show(id){
+ const r=rows.find(x=>x.id===id)
+ const base=detail([['Gegenpartei',r.name],['Betrag',money(r.amount)],['Verwendungszweck',r.ref],['Buchungstag',r.date+'2026']])
+ if(r===charge){
+  popup('Rücklastschrift · #10479',base+detail([['Ursprung','Lastschrift über 100,00 €'],['Grund','AM04 · Keine ausreichende Deckung'],['Aufteilung','100,00 € Rückgabe + 3,00 € Gebühr'],['Zahlungsstatus','Rückbuchung'],['Klärung',r.done?'Manuell geklärt · Kunde kontaktiert':'Offen · Kunde kontaktieren']])+info('Fest zugeordnet','Die Zuordnung und der Zahlungsstatus bleiben beim Schließen des Falls bestehen.'),r.done?'':btn('Als geklärt markieren · Kunde kontaktiert',`charge.done=true;go(0,'all','Der Fall wurde mit dem Ergebnis „Kunde kontaktiert“ geschlossen.')`,'blue'))
+ }else if(r.stage==='open'){
+  const option=r===payment?`<h3>Passender Zahlungsversuch</h3><div class="summary"><div class="row"><strong>#10482 · L. Berger · T1</strong>${pill('Teilweise bezahlt')}</div><div class="row">Vorkasse · Soll 100,00 €<strong>60,00 € offen</strong></div></div><p class="muted">Name passt, eindeutige Referenz fehlt. Die Zuordnung benötigt eine manuelle Prüfung.</p>`:'<p>Kein passender Zahlungsversuch in den Beispieldaten gefunden.</p>'
+  popup('Eingang prüfen',base+option,btn('Nicht relevant …','ignore('+id+')')+(r===payment?btn('Zuordnung prüfen','preview()','blue'):''))
+ }else if(['ignored','rule'].includes(r.stage)){
+  popup('Nicht relevant',base+info('Grund',r.stage==='rule'?'Gegen-IBAN entspricht der Regel „Rücklagenkonto“.':r.reason),btn('Erneut prüfen · Neue Information',`reopen(${id})`))
+ }else{
+  const note=r.order==='10482'?(remainder()>0?'Teilweise bezahlt · 60,00 € offen':'Bezahlt · 100,00 € gedeckt'):r.order==='10479'?'Rückbuchung':'Bezahlt'
+  popup('Fest zugeordnet · #'+r.order,base+detail([['Zahlungsstatus',note],['Zuordnung',r.manual?'Manuell · '+r.reason:'Automatisch'],['Herkunft',(r.source||'EBICS')+' · Kontoumsatz']])+info('Dauerhaft verknüpft','Der Bankumsatz bleibt mit dieser Bestelltransaktion verbunden.'))
+ }
+}
+function ignore(id){
+ popup('Als nicht relevant einstufen',`<p>Der Umsatz bleibt in der Historie sichtbar.</p><label for="reason">Grund</label><select id="reason"><option>Fremdüberweisung ohne Bestellbezug</option><option>Interner Geldtransfer</option></select>`,btn('Zurück','show('+id+')')+btn('Nicht relevant bestätigen','classify('+id+')','blue'))
+}
+function classify(id){
+ const r=rows.find(x=>x.id===id)
+ if(r.stage!=='open')return
+ r.stage='ignored'
+ r.reason=el('reason').value
+ go(0,'all','Einstufung gespeichert. Der Umsatz bleibt unter „Umsätze → Nicht relevant“ erhalten.')
+}
+function reopen(id){
+ const r=rows.find(x=>x.id===id)
+ if(!['rule','ignored'].includes(r.stage))return
+ r.stage='open'
+ go(1,'all','Wegen neuer Information wieder geöffnet. Automatische Einstufung pausiert.')
+}
+function preview(){
+ popup('Verbindliche Zuordnung prüfen',detail([['Ziel','#10482 · T1 · L. Berger'],['Zahlungsart','Vorkasse'],['Bisher','40,00 € von 100,00 €'],['Neuer Eingang','+70,00 €']])+`<div class="summary"><div class="row"><strong>Danach 110,00 € von 100,00 €</strong>${pill('Bezahlt','ok')}</div><div class="row">Rückzahlungsvorschlag<strong>10,00 €</strong></div></div>
+ <label for="why">Geprüfter Nachweis</label><select id="why" onchange="el('confirm').disabled=!this.value"><option value="">Nachweis auswählen …</option><option>Kunde hat die Bestellnummer bestätigt</option><option>Nachweis zur Rechnung liegt vor</option></select>`+info('Diese Zuordnung ist endgültig.','Eine Rückzahlung führen Sie selbst im Banking aus.'),btn('Zurück','show(2)')+'<button id="confirm" class="blue" disabled onclick="assign()">Verbindlich zuordnen</button>')
+}
+function assign(){
+ if(payment.stage!=='open'||payment.order||!el('why')?.value)return
+ Object.assign(payment,{order:'10482',stage:'fixed',manual:true,reason:el('why').value})
+ returns.unshift({order:'10482',amount:-remainder(),name:'L. Berger',tail:'6421',ref:'R-10482-X6F9',state:0})
+ go(3,'all','70,00 € fest zugeordnet. Bestellung #10482 ist bezahlt. Für die 10,00 € Überschuss liegt ein Vorschlag vor.')
+}
+function repay(i){
+ const r=returns[i]
+ const body=detail([['Empfänger',r.name],['Ursprüngliche IBAN','DE•• •••• '+r.tail],['Überschuss',money(r.amount)],['Referenz',r.ref],['Kaufpreis',r.order==='10482'?'100,00 € · Bezahlt':'120,00 € · Bezahlt']])
+ const notes=[['Bitte im eigenen Banking überweisen.','Bei der Überweisung die Referenz angeben. Ein Vermerk ist optional und löst keine Zahlung aus.'],['Bankbeleg ausstehend','Im Banking vermerkt. Bitte nicht erneut überweisen.'],['Ausgeglichen','Gebuchte Belastung am 18.12.2026 über '+money(r.amount)+' automatisch zugeordnet. Die Bestellung bleibt bezahlt.']]
+ popup('Rückzahlung · #'+r.order,body+info(...notes[r.state]),(r.state===0?btn('Im Banking veranlasst · Vermerk',`returns[${i}].state=1;render();repay(${i})`):'')+(r.state<2?btn('Nächsten Auszug simulieren','simulate('+i+')','blue'):btn('Umsätze ansehen','go(2)')))
+}
+function simulate(i){
+ const r=returns[i]
+ if(r.state===2)return
+ r.state=2
+ rows.unshift({id:rows.length+1,date:'18.12.',name:r.name,ref:r.ref,amount:-r.amount,stage:'settled',order:r.order})
+ go(3,'all','Beispielauszug eingelesen. '+money(r.amount)+' für #'+r.order+' automatisch ausgeglichen. Der Zahlungsstatus bleibt „Bezahlt“.')
+}
+render()
+</script>
+</body>
+</html>
