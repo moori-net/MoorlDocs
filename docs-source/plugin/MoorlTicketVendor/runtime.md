@@ -113,7 +113,7 @@ Nach Übernahme des Codes das Plugin aktualisieren und die Administration neu ba
 
 Die native Warenkorbposition heißt `moorl_tv_ticket`; `referencedId` ist die ID des Tickettyps. Der Collector liest Preis und Steuer neu ein. Der Processor verwirft vom Client gesetzte Preisdefinitionen, Flags und Payloads und prüft Verkaufszeiten sowie aggregierte Mindest-/Höchstmengen pro Tickettyp.
 
-Im Warenkorb und in der Warenkorb-Seitenleiste stehen unter dem Tickettyp der übersetzte Veranstaltungsname und ein Auszug des Event-Teasers, ersatzweise der Event-Beschreibung. Der Auszug enthält höchstens 200 Zeichen ohne HTML. Beide Angaben werden bei der Neuberechnung aus den aktuellen Veranstaltungsdaten übernommen.
+Im Warenkorb, in der Warenkorb-Seitenleiste und in neuen Bestellpositionen enthält das Label den übersetzten Veranstaltungsnamen. Die Beschreibung enthält Datum und Startzeit in der Zeitzone der Veranstaltung sowie den Namen der Ticketphase, zum Beispiel „01.07.2090, 00:30 Uhr – Early Bird Ticket“. Aus demselben lokalen Beginn wird das Datum in `payload.serviceDate` im Format `YYYY-MM-DD` ermittelt.
 
 Der Warenkorb reserviert keine Plätze. Erst die gemeinsame Transaktion aus nativer Bestellspeicherung und Ticketerstellung belegt das Kontingent. Mengen gleicher Tickettypen werden über die Bestellpositionen aggregiert. Pro Bestellung, nativer Version, Tickettyp und internem Stückzähler entsteht genau ein Ticket mit direktem Bestellbezug. Wiederholungen verwenden bestehende Tickets. Verkaufsvoraussetzungen werden unmittelbar vor der Erstellung aus aktuellen gesperrten Daten gelesen.
 
